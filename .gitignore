@@ -1,0 +1,45 @@
+# Salidas de compilacion de Visual Studio
+[Ww]in32/
+[Xx]64/
+[Dd]ebug/
+[Rr]elease/
+build/
+ThemeTest/
+ipch/
+.vs/
+*.obj
+*.pch
+*.pdb
+*.ilk
+*.iobj
+*.ipdb
+*.idb
+*.res
+*.tlog
+*.lastbuildstate
+*.aps
+*.ncb
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.user
+*.suo
+
+# Logs y capturas de builds
+*.log
+fenix-build-*.log
+fenix-dark-check.png
+
+# Backups manuales de ejecutables
+*.pre-*.exe
+
+# Runtime de eMule: descargas, temporales y configuracion con claves.
+# NUNCA versionar (contiene cryptkey.dat y datos personales).
+**/Incoming/
+**/Temp/
+**/config/
+**/logs/
+
+# Programa compilado que se publica
+!binarios/x64/

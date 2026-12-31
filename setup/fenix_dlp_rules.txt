@@ -1,0 +1,58 @@
+# Emule-Fenix DLP rules
+# One token per line. Matching is case-insensitive.
+# Optional scopes:
+#   ban:token   match every identity field
+#   mod:token   match remote mod string only
+#   soft:token  match remote client software string only
+#   name:token  match remote user name only
+# Rules without scope keep legacy behavior and match every identity field.
+# Lines starting with # or ; are ignored.
+
+applejuice
+ketamine
+fx emule
+emule fx
+speedload
+fastest emule
+emule pro ultra
+ratio faker
+leecher
+badwolf
+hotfusion
+rocketmule
+mison
+pimp
+dodge
+community leecher
+stealth leecher
+no ratio
+0 upload
+fake rank
+vagaa
+xunlei
+thunder
+easymule
+easy mule
+verycd
+flashget
+qqdownload
+tuotu
+xl build
+offline download
+fake emule
+mod faker
+queue faker
+credit faker
+ghost mod
+no upload
+upload disabled
+community boost leecher
+mod:mod faker
+mod:queue faker
+mod:credit faker
+mod:ghost mod
+soft:offline download
+soft:xl build
+name:0 upload
+name:no upload
+name:ratio faker
