@@ -261,6 +261,11 @@ void CPreferences::SetLanguage()
 
 		bFoundLang = LoadLangLib(GetMuleDirectory(EMULE_INSTLANGDIR), GetMuleDirectory(EMULE_ADDLANGDIR, false), lidLocale);
 		if (!bFoundLang) {
+			// variantes regionales (espanol moderno o de Mexico, frances de Canada...): usar el idioma principal
+			lidLocale = MAKELANGID(PRIMARYLANGID(lidLocale), SUBLANG_DEFAULT);
+			bFoundLang = LoadLangLib(GetMuleDirectory(EMULE_INSTLANGDIR), GetMuleDirectory(EMULE_ADDLANGDIR, false), lidLocale);
+		}
+		if (!bFoundLang) {
 			LoadLangLib(GetMuleDirectory(EMULE_INSTLANGDIR), GetMuleDirectory(EMULE_ADDLANGDIR, false), LANGID_EN_US);
 			m_wLanguageID = LANGID_EN_US;
 			LocMessageBox(IDS_MB_LANGUAGEINFO, MB_ICONASTERISK);
