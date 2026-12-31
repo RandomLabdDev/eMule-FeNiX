@@ -831,7 +831,7 @@ void CPPgTweaks::LayoutPageControls()
 	if (m_ctrlTreeOptions.GetBkColor() != crPage)
 		m_ctrlTreeOptions.SetBkColor(crPage);
 	if (CWnd *pGroup = GetDlgItem(IDC_TWEAKS_GROUP)) {
-		pGroup->SetWindowText(_T("Opciones"));
+		pGroup->SetWindowText(GetResString(IDS_OPTIONS));
 		pGroup->Invalidate();
 	}
 	m_ctrlTreeOptions.Invalidate();

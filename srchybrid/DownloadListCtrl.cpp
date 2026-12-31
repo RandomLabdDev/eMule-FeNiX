@@ -1613,7 +1613,7 @@ BOOL CDownloadListCtrl::OnCommand(WPARAM wParam, LPARAM)
 					CString temp;
 					temp.Format(_T("%d"), FenixExtras::GetFileHQR(file->GetFileHash()));
 					InputBox inputbox;
-					inputbox.SetLabels(_T("Sivka: l\u00EDmite de QR alto"), _T("Las fuentes en cola con un puesto mayor se quitan solas (si est\u00E1 activado). 0 = usar el valor global."), temp);
+					inputbox.SetLabels(GetResString(IDS_FX_M_FHQRLIMIT), GetResString(IDS_FX_HQRPROMPT), temp);
 					if (inputbox.DoModal() == IDOK) {
 						const int iNew = max(0, _tstoi(inputbox.GetInput()));
 						while (!selectedList.IsEmpty())
@@ -2087,30 +2087,30 @@ void CDownloadListCtrl::CreateMenus()
 	//
 	if (thePrefs.IsExtControlsEnabled()) {
 		m_DropMenu.CreateMenu();
-		m_DropMenu.AppendMenu(MF_STRING, MP_DROPLOWTOLOWIPSRCS, _T("Drop LowID-to-LowID sources"));
-		m_DropMenu.AppendMenu(MF_STRING, MP_DROPUNKNOWNERRORBANNEDSRCS, _T("Drop unknown/error/banned sources"));
-		m_DropMenu.AppendMenu(MF_STRING, MP_DROPNONEEDEDSRCS, _T("Drop not-needed sources"));
-		m_DropMenu.AppendMenu(MF_STRING, MP_DROPFULLQSRCS, _T("Drop full-queue sources"));
-		m_DropMenu.AppendMenu(MF_STRING, MP_DROPHIGHQRSRCS, _T("Drop high queue rank sources"));
+		m_DropMenu.AppendMenu(MF_STRING, MP_DROPLOWTOLOWIPSRCS, GetResString(IDS_FX_M_LOWLOW));
+		m_DropMenu.AppendMenu(MF_STRING, MP_DROPUNKNOWNERRORBANNEDSRCS, GetResString(IDS_FX_M_UNKNOWN));
+		m_DropMenu.AppendMenu(MF_STRING, MP_DROPNONEEDEDSRCS, GetResString(IDS_FX_M_NNS));
+		m_DropMenu.AppendMenu(MF_STRING, MP_DROPFULLQSRCS, GetResString(IDS_FX_M_FQ));
+		m_DropMenu.AppendMenu(MF_STRING, MP_DROPHIGHQRSRCS, GetResString(IDS_FX_M_HQR));
 		m_DropMenu.AppendMenu(MF_SEPARATOR);
-		m_DropMenu.AppendMenu(MF_STRING, MP_CLEANUP_SIVKA_SRCS, _T("Clean up all above"));
+		m_DropMenu.AppendMenu(MF_STRING, MP_CLEANUP_SIVKA_SRCS, GetResString(IDS_FX_M_CLEANALL));
 
 		m_SourcesMenu.CreateMenu();
 		m_SourcesMenu.AppendMenu(MF_STRING, MP_ADDSOURCE, GetResString(IDS_ADDSRCMANUALLY));
 		m_SourcesMenu.AppendMenu(MF_STRING, MP_SETSOURCELIMIT, GetResString(IDS_SETPFSLIMIT));
 		m_SourcesMenu.AppendMenu(MF_SEPARATOR);
-		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_RAISE_HL_5, _T("Increase hard limit by 5% (Sivka)"));
-		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_REDUCE_HL_5, _T("Decrease hard limit by 5% (Sivka)"));
+		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_RAISE_HL_5, GetResString(IDS_FX_M_HLUP));
+		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_REDUCE_HL_5, GetResString(IDS_FX_M_HLDOWN));
 		m_SourcesMenu.AppendMenu(MF_SEPARATOR);
-		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_SAVE_SRCS, _T("Save sources (Fenix SourceSaver)"));
-		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_LOAD_SRCS, _T("Load sources (Fenix SourceSaver)"));
-		m_SourcesMenu.AppendMenu(MF_STRING | MF_POPUP, (UINT_PTR)m_DropMenu.m_hMenu, _T("Source cleanup (Sivka)"));
+		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_SAVE_SRCS, GetResString(IDS_FX_M_SAVESRC));
+		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_LOAD_SRCS, GetResString(IDS_FX_M_LOADSRC));
+		m_SourcesMenu.AppendMenu(MF_STRING | MF_POPUP, (UINT_PTR)m_DropMenu.m_hMenu, GetResString(IDS_FX_M_CLEANUP));
 		m_SourcesMenu.AppendMenu(MF_SEPARATOR);
-		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_DROPNNS, _T("Sivka (este archivo): quitar solas las fuentes NNS"));
-		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_DROPFQ, _T("Sivka (este archivo): quitar solas las de cola llena"));
-		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_DROPHQR, _T("Sivka (este archivo): quitar solas las de QR alto"));
-		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_HQRLIMIT, _T("Sivka (este archivo): l\u00EDmite de QR alto..."));
-		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_SIVKAGLOBAL, _T("Sivka (este archivo): usar los valores globales"));
+		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_DROPNNS, GetResString(IDS_FX_M_FNNS));
+		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_DROPFQ, GetResString(IDS_FX_M_FFQ));
+		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_DROPHQR, GetResString(IDS_FX_M_FHQR));
+		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_HQRLIMIT, GetResString(IDS_FX_M_FHQRLIMIT) + _T("..."));
+		m_SourcesMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_SIVKAGLOBAL, GetResString(IDS_FX_M_FGLOBAL));
 		m_FileMenu.AppendMenu(MF_STRING | MF_POPUP, (UINT_PTR)m_SourcesMenu.m_hMenu, GetResString(IDS_A4AF));
 	}
 	m_FileMenu.AppendMenu(MF_SEPARATOR);

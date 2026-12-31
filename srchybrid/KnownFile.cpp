@@ -1894,23 +1894,23 @@ CString CKnownFile::GetPowerShareDisplayString() const
 	CString strMode;
 	switch (m_iPowerShareMode) {
 	case PS_OFF:
-		strMode = _T("Disabled");
+		strMode = GetResString(IDS_DISABLED);
 		break;
 	case PS_ON:
-		strMode = _T("Activated");
+		strMode = GetResString(IDS_FX_PS_ON);
 		break;
 	case PS_AUTO:
-		strMode = _T("Auto");
+		strMode = GetResString(IDS_FX_PS_AUTO);
 		break;
 	case PS_LIMITED:
 		if (m_iPowerShareLimit >= 0)
-			strMode.Format(_T("Limited (%u)"), m_iPowerShareLimit);
+			strMode.Format(_T("%s (%u)"), (LPCTSTR)GetResString(IDS_FX_PS_LIMITED), m_iPowerShareLimit);
 		else
-			strMode = _T("Limited");
+			strMode = GetResString(IDS_FX_PS_LIMITED);
 		break;
 	case PS_DEFAULT:
 	default:
-		strMode = _T("Default");
+		strMode = GetResString(IDS_DEFAULT);
 	}
 	return strMode;
 }

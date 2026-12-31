@@ -21,11 +21,11 @@ namespace
 	template<int N> bool FMGet()			{ return FM(static_cast<EFenixMejora>(N)); }
 	template<int N> void FMSet(bool bOn)	{ FM_Set(static_cast<EFenixMejora>(N), bOn); }
 
-	CPPgFenixMod::SEntry Check(LPCTSTR pszLabel, bool (*pfnGet)(), void (*pfnSet)(bool))
+	CPPgFenixMod::SEntry Check(UINT uLabel, bool (*pfnGet)(), void (*pfnSet)(bool))
 	{
 		CPPgFenixMod::SEntry e = {};
 		e.iKind = 0;
-		e.pszLabel = pszLabel;
+		e.uLabel = uLabel;
 		e.pfnGetBool = pfnGet;
 		e.pfnSetBool = pfnSet;
 		return e;
@@ -36,11 +36,11 @@ namespace
 		return Check(FM_Label(static_cast<EFenixMejora>(N)), &FMGet<N>, &FMSet<N>);
 	}
 
-	CPPgFenixMod::SEntry Number(LPCTSTR pszLabel, int (*pfnGet)(), void (*pfnSet)(int), int iMin, int iMax)
+	CPPgFenixMod::SEntry Number(UINT uLabel, int (*pfnGet)(), void (*pfnSet)(int), int iMin, int iMax)
 	{
 		CPPgFenixMod::SEntry e = {};
 		e.iKind = 1;
-		e.pszLabel = pszLabel;
+		e.uLabel = uLabel;
 		e.pfnGetInt = pfnGet;
 		e.pfnSetInt = pfnSet;
 		e.iMin = iMin;
@@ -48,19 +48,11 @@ namespace
 		return e;
 	}
 
-	CPPgFenixMod::SEntry Info(LPCTSTR pszLabel)
-	{
-		CPPgFenixMod::SEntry e = {};
-		e.iKind = 3;
-		e.pszLabel = pszLabel;
-		return e;
-	}
-
 	CPPgFenixMod::SEntry ProcessPriority()
 	{
 		CPPgFenixMod::SEntry e = {};
 		e.iKind = 2;
-		e.pszLabel = _T("Prioridad del proceso de eMule");
+		e.uLabel = IDS_FX_PRIO;
 		return e;
 	}
 }
@@ -123,29 +115,26 @@ void CPPgFenixMod::BuildEntries()
 	m_aEntries.clear();
 	switch (m_ePage) {
 	case FMP_FENIX:
-		m_aEntries.push_back(Info(_T("Opciones propias de Emule-Fenix 0.72a")));
-		m_aEntries.push_back(Check(_T("Modo oscuro"), &CPreferences::GetFenixDarkMode, &CPreferences::SetFenixDarkMode));
-		m_aEntries.push_back(Check(_T("Textos y filas de descargas grandes para alta resoluci\u00F3n"), &CPreferences::GetFenixLargeDownloadRows, &CPreferences::SetFenixLargeDownloadRows));
-		m_aEntries.push_back(Check(_T("Copia de seguridad autom\u00E1tica al salir"), &CPreferences::GetFenixAutoBackup, &CPreferences::SetFenixAutoBackup));
-		m_aEntries.push_back(Check(_T("Doble copia de seguridad de la configuraci\u00F3n"), &CPreferences::GetFenixDoubleBackup, &CPreferences::SetFenixDoubleBackup));
-		m_aEntries.push_back(Check(_T("Modo endgame: liberar fuentes muy lentas en los \u00FAltimos bloques"), &FenixExtras::GetEndgame, &FenixExtras::SetEndgame));
-		m_aEntries.push_back(Number(_T("MB restantes para activar el endgame"), &FenixExtras::GetEndgameMB, &FenixExtras::SetEndgameMB, 1, 2000));
+		m_aEntries.push_back(Check(IDS_FX_DARK, &CPreferences::GetFenixDarkMode, &CPreferences::SetFenixDarkMode));
+		m_aEntries.push_back(Check(IDS_FX_LARGE, &CPreferences::GetFenixLargeDownloadRows, &CPreferences::SetFenixLargeDownloadRows));
+		m_aEntries.push_back(Check(IDS_FX_BACKUP, &CPreferences::GetFenixAutoBackup, &CPreferences::SetFenixAutoBackup));
+		m_aEntries.push_back(Check(IDS_FX_BACKUP2, &CPreferences::GetFenixDoubleBackup, &CPreferences::SetFenixDoubleBackup));
+		m_aEntries.push_back(Check(IDS_FX_ENDGAME, &FenixExtras::GetEndgame, &FenixExtras::SetEndgame));
+		m_aEntries.push_back(Number(IDS_FX_ENDGAMEMB, &FenixExtras::GetEndgameMB, &FenixExtras::SetEndgameMB, 1, 2000));
 		break;
 	case FMP_XTREME:
-		m_aEntries.push_back(Info(_T("Funciones adaptadas de eMule Xtreme 8.1 (Xman)")));
 		m_aEntries.push_back(ProcessPriority());
-		m_aEntries.push_back(Check(_T("Cr\u00E9ditos Xtreme y clases de cola de subida"), &CPreferences::GetFenixXtremeUploadEnabled, &CPreferences::SetFenixXtremeUploadEnabled));
-		m_aEntries.push_back(Check(_T("NAFC: ajustar la subida al tr\u00E1fico real del adaptador de red"), &CPreferences::GetFenixNAFCEnabled, &CPreferences::SetFenixNAFCEnabled));
-		m_aEntries.push_back(Check(_T("DLP anti-leecher (por mod y programa, nunca por nick)"), &CPreferences::GetFenixDLPEnabled, &CPreferences::SetFenixDLPEnabled));
+		m_aEntries.push_back(Check(IDS_FX_XTUPLOAD, &CPreferences::GetFenixXtremeUploadEnabled, &CPreferences::SetFenixXtremeUploadEnabled));
+		m_aEntries.push_back(Check(IDS_FX_NAFC, &CPreferences::GetFenixNAFCEnabled, &CPreferences::SetFenixNAFCEnabled));
+		m_aEntries.push_back(Check(IDS_FX_DLP, &CPreferences::GetFenixDLPEnabled, &CPreferences::SetFenixDLPEnabled));
 		m_aEntries.push_back(Mejora<FM_ANTILEECH>());
 		m_aEntries.push_back(Mejora<FM_SOURCECACHE>());
 		m_aEntries.push_back(Mejora<FM_IPFILTERAUTO>());
-		m_aEntries.push_back(Check(_T("Analizador de clientes: detectar a quien abusa del intercambio de fuentes"), &FenixExtras::GetAnalyzer, &FenixExtras::SetAnalyzer));
-		m_aEntries.push_back(Check(_T("Analizador: banear a los detectados (si no, solo se anotan en el registro)"), &FenixExtras::GetAnalyzerBan, &FenixExtras::SetAnalyzerBan));
+		m_aEntries.push_back(Check(IDS_FX_ANALYZER, &FenixExtras::GetAnalyzer, &FenixExtras::SetAnalyzer));
+		m_aEntries.push_back(Check(IDS_FX_ANALYZERBAN, &FenixExtras::GetAnalyzerBan, &FenixExtras::SetAnalyzerBan));
 		break;
 	case FMP_MORPHXT:
-		m_aEntries.push_back(Info(_T("Funciones adaptadas de MorphXT 12.6 (el estilo visual Morph est\u00E1 en Opciones adicionales)")));
-		m_aEntries.push_back(Check(_T("MorphShare: impulso para archivos Release"), &CPreferences::GetFenixMorphShareEnabled, &CPreferences::SetFenixMorphShareEnabled));
+		m_aEntries.push_back(Check(IDS_FX_MORPHSHARE, &CPreferences::GetFenixMorphShareEnabled, &CPreferences::SetFenixMorphShareEnabled));
 		m_aEntries.push_back(Mejora<FM_SUQWT>());
 		m_aEntries.push_back(Mejora<FM_PAYBACKFIRST>());
 		m_aEntries.push_back(Mejora<FM_STN>());
@@ -153,36 +142,31 @@ void CPPgFenixMod::BuildEntries()
 		m_aEntries.push_back(Mejora<FM_FTM>());
 		m_aEntries.push_back(Mejora<FM_INFINITEQUEUE>());
 		m_aEntries.push_back(Mejora<FM_CATMASKS>());
-		m_aEntries.push_back(Check(_T("Colores y texto seminegrita MorphXT"), &CPreferences::GetFenixMorphDesignColors, &CPreferences::SetFenixMorphDesignColors));
-		m_aEntries.push_back(Check(_T("Pesta\u00F1as compactas estilo MorphXT"), &CPreferences::GetFenixMorphCompactTabs, &CPreferences::SetFenixMorphCompactTabs));
-		m_aEntries.push_back(Info(_T("Filtro de vista por fuentes y A4AF por categor\u00EDa: en Editar categor\u00EDa")));
+		m_aEntries.push_back(Check(IDS_FX_MORPHCOLORS, &CPreferences::GetFenixMorphDesignColors, &CPreferences::SetFenixMorphDesignColors));
+		m_aEntries.push_back(Check(IDS_FX_MORPHTABS, &CPreferences::GetFenixMorphCompactTabs, &CPreferences::SetFenixMorphCompactTabs));
 		break;
 	case FMP_SCARANGEL:
-		m_aEntries.push_back(Info(_T("Funciones adaptadas de ScarAngel 4.2")));
-		m_aEntries.push_back(Check(_T("PowerShare y opciones avanzadas por archivo"), &CPreferences::GetFenixFileAdvancedEnabled, &CPreferences::SetFenixFileAdvancedEnabled));
-		m_aEntries.push_back(Check(_T("HideOS: ocultar partes ya muy repartidas"), &CPreferences::GetFenixHideOSEnabled, &CPreferences::SetFenixHideOSEnabled));
+		m_aEntries.push_back(Check(IDS_FX_FILEADV, &CPreferences::GetFenixFileAdvancedEnabled, &CPreferences::SetFenixFileAdvancedEnabled));
+		m_aEntries.push_back(Check(IDS_FX_HIDEOS, &CPreferences::GetFenixHideOSEnabled, &CPreferences::SetFenixHideOSEnabled));
 		m_aEntries.push_back(Mejora<FM_QUICKSTART>());
 		m_aEntries.push_back(Mejora<FM_RELEASEBONUS>());
-		m_aEntries.push_back(Number(_T("L\u00EDmite global de fuentes, repartido entre descargas activas (0 = no)"), &FenixExtras::GetGlobalHardLimit, &FenixExtras::SetGlobalHardLimit, 0, 50000));
-		m_aEntries.push_back(Check(_T("Repartir las preguntas a las fuentes en el tiempo (spread reask)"), &FenixExtras::GetSpreadReask, &FenixExtras::SetSpreadReask));
+		m_aEntries.push_back(Number(IDS_FX_GLOBALHL, &FenixExtras::GetGlobalHardLimit, &FenixExtras::SetGlobalHardLimit, 0, 50000));
+		m_aEntries.push_back(Check(IDS_FX_SPREADREASK, &FenixExtras::GetSpreadReask, &FenixExtras::SetSpreadReask));
 		break;
 	case FMP_SIVKA:
-		m_aEntries.push_back(Info(_T("Funciones adaptadas de Sivka 19b1")));
-		m_aEntries.push_back(Check(_T("Slots Sivka y l\u00EDmite +/-5% de fuentes"), &CPreferences::GetFenixSivkaSlotsEnabled, &CPreferences::SetFenixSivkaSlotsEnabled));
-		m_aEntries.push_back(Number(_T("M\u00EDnimo de slots de subida (0 = autom\u00E1tico)"), &CPreferences::GetFenixMinUploadSlots, &CPreferences::SetFenixMinUploadSlots, 0, 200));
-		m_aEntries.push_back(Number(_T("M\u00E1ximo de slots de subida (0 = sin l\u00EDmite)"), &CPreferences::GetFenixMaxUploadSlots, &CPreferences::SetFenixMaxUploadSlots, 0, 200));
-		m_aEntries.push_back(Check(_T("LanCast: compartir con otros eMule de tu red local"), &CPreferences::GetFenixLanCastEnabled, &CPreferences::SetFenixLanCastEnabled));
-		m_aEntries.push_back(Check(_T("Quitar solas las fuentes sin partes necesarias (NNS)"), &FenixExtras::GetDropNNS, &FenixExtras::SetDropNNS));
-		m_aEntries.push_back(Check(_T("Quitar solas las fuentes con la cola llena"), &FenixExtras::GetDropFQ, &FenixExtras::SetDropFQ));
-		m_aEntries.push_back(Check(_T("Quitar solas las fuentes con puesto en cola alto"), &FenixExtras::GetDropHQR, &FenixExtras::SetDropHQR));
-		m_aEntries.push_back(Number(_T("Puesto en cola considerado alto"), &FenixExtras::GetHQRLimit, &FenixExtras::SetHQRLimit, 50, 50000));
-		m_aEntries.push_back(Number(_T("Cada cu\u00E1ntos minutos se limpian las fuentes"), &FenixExtras::GetDropInterval, &FenixExtras::SetDropInterval, 1, 240));
-		m_aEntries.push_back(Info(_T("Por archivo: clic derecho en la descarga > Fuentes > Sivka (este archivo)")));
+		m_aEntries.push_back(Check(IDS_FX_SIVKASLOTS, &CPreferences::GetFenixSivkaSlotsEnabled, &CPreferences::SetFenixSivkaSlotsEnabled));
+		m_aEntries.push_back(Number(IDS_FX_MINSLOTS, &CPreferences::GetFenixMinUploadSlots, &CPreferences::SetFenixMinUploadSlots, 0, 200));
+		m_aEntries.push_back(Number(IDS_FX_MAXSLOTS, &CPreferences::GetFenixMaxUploadSlots, &CPreferences::SetFenixMaxUploadSlots, 0, 200));
+		m_aEntries.push_back(Check(IDS_FX_LANCAST, &CPreferences::GetFenixLanCastEnabled, &CPreferences::SetFenixLanCastEnabled));
+		m_aEntries.push_back(Check(IDS_FX_DROPNNS, &FenixExtras::GetDropNNS, &FenixExtras::SetDropNNS));
+		m_aEntries.push_back(Check(IDS_FX_DROPFQ, &FenixExtras::GetDropFQ, &FenixExtras::SetDropFQ));
+		m_aEntries.push_back(Check(IDS_FX_DROPHQR, &FenixExtras::GetDropHQR, &FenixExtras::SetDropHQR));
+		m_aEntries.push_back(Number(IDS_FX_HQRLIMIT, &FenixExtras::GetHQRLimit, &FenixExtras::SetHQRLimit, 50, 50000));
+		m_aEntries.push_back(Number(IDS_FX_DROPINTERVAL, &FenixExtras::GetDropInterval, &FenixExtras::SetDropInterval, 1, 240));
 		break;
 	default:
-		m_aEntries.push_back(Info(_T("Funciones adaptadas de EastShare y emulEspa\u00F1a")));
-		m_aEntries.push_back(Check(_T("EastShare: A4AF m\u00E1s agresivo"), &CPreferences::GetFenixEastShareEnabled, &CPreferences::SetFenixEastShareEnabled));
-		m_aEntries.push_back(Check(_T("emulEspa\u00F1a: ajustes de puntuaci\u00F3n de la comunidad (sin bonus por nombre)"), &CPreferences::GetFenixEmulEspanaEnabled, &CPreferences::SetFenixEmulEspanaEnabled));
+		m_aEntries.push_back(Check(IDS_FX_EASTSHARE, &CPreferences::GetFenixEastShareEnabled, &CPreferences::SetFenixEastShareEnabled));
+		m_aEntries.push_back(Check(IDS_FX_EMULESPANA, &CPreferences::GetFenixEmulEspanaEnabled, &CPreferences::SetFenixEmulEspanaEnabled));
 		break;
 	}
 }
@@ -209,21 +193,19 @@ void CPPgFenixMod::BuildTree()
 		SEntry &e = m_aEntries[i];
 		switch (e.iKind) {
 		case 0:
-			e.hItem = m_ctrlTreeOptions.InsertCheckBox(e.pszLabel, htiRoot, e.pfnGetBool() ? TRUE : FALSE);
+			e.hItem = m_ctrlTreeOptions.InsertCheckBox(GetResString(e.uLabel), htiRoot, e.pfnGetBool() ? TRUE : FALSE);
 			break;
 		case 1:
-			e.hItem = m_ctrlTreeOptions.InsertItem(e.pszLabel, TREEOPTSCTRLIMG_EDIT, TREEOPTSCTRLIMG_EDIT, htiRoot);
+			e.hItem = m_ctrlTreeOptions.InsertItem(GetResString(e.uLabel), TREEOPTSCTRLIMG_EDIT, TREEOPTSCTRLIMG_EDIT, htiRoot);
 			m_ctrlTreeOptions.AddEditBox(e.hItem, RUNTIME_CLASS(CNumTreeOptionsEdit));
 			break;
 		case 2:
-			e.hItem = m_ctrlTreeOptions.InsertGroup(e.pszLabel, iImgMod, htiRoot);
-			m_htiPrioNormal = m_ctrlTreeOptions.InsertRadioButton(_T("Normal"), e.hItem, TRUE);
-			m_htiPrioAbove = m_ctrlTreeOptions.InsertRadioButton(_T("Por encima de lo normal"), e.hItem, FALSE);
-			m_htiPrioHigh = m_ctrlTreeOptions.InsertRadioButton(_T("Alta"), e.hItem, FALSE);
+			e.hItem = m_ctrlTreeOptions.InsertGroup(GetResString(e.uLabel), iImgMod, htiRoot);
+			m_htiPrioNormal = m_ctrlTreeOptions.InsertRadioButton(GetResString(IDS_FX_PRIO_NORMAL), e.hItem, TRUE);
+			m_htiPrioAbove = m_ctrlTreeOptions.InsertRadioButton(GetResString(IDS_FX_PRIO_ABOVE), e.hItem, FALSE);
+			m_htiPrioHigh = m_ctrlTreeOptions.InsertRadioButton(GetResString(IDS_FX_PRIO_HIGH), e.hItem, FALSE);
 			m_ctrlTreeOptions.Expand(e.hItem, TVE_EXPAND);
 			break;
-		default:
-			break;	// solo opciones, sin textos informativos
 		}
 	}
 }
@@ -273,7 +255,18 @@ void CPPgFenixMod::Localize()
 	if (m_hWnd == NULL)
 		return;
 	SetWindowText(GetModTitle());
-	SetDlgItemText(IDC_FENIXMOD_INFO, _T("Opciones"));
+	SetDlgItemText(IDC_FENIXMOD_INFO, GetResString(IDS_OPTIONS));
+	for (size_t i = 0; i < m_aEntries.size(); ++i)
+		if (m_aEntries[i].hItem != NULL)
+			if (m_aEntries[i].iKind == 1)
+				m_ctrlTreeOptions.SetEditLabel(m_aEntries[i].hItem, GetResString(m_aEntries[i].uLabel));
+			else
+				m_ctrlTreeOptions.SetItemText(m_aEntries[i].hItem, GetResString(m_aEntries[i].uLabel));
+	if (m_htiPrioNormal != NULL) {
+		m_ctrlTreeOptions.SetItemText(m_htiPrioNormal, GetResString(IDS_FX_PRIO_NORMAL));
+		m_ctrlTreeOptions.SetItemText(m_htiPrioAbove, GetResString(IDS_FX_PRIO_ABOVE));
+		m_ctrlTreeOptions.SetItemText(m_htiPrioHigh, GetResString(IDS_FX_PRIO_HIGH));
+	}
 }
 
 BOOL CPPgFenixMod::OnKillActive()

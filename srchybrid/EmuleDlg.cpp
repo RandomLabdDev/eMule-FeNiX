@@ -781,7 +781,7 @@ void CALLBACK CemuleDlg::StartupTimer(HWND /*hwnd*/, UINT /*uiMsg*/, UINT_PTR /*
 				}
 
 				if (!bError) // show the success msg, only if we had no serious error
-					AddLogLine(true, _T("%s listo"), (LPCTSTR)theApp.m_strModLongVersion);
+					AddLogLine(true, (LPCTSTR)GetResString(IDS_FX_READY), (LPCTSTR)theApp.m_strModLongVersion);
 
 				theApp.m_app_state = APP_STATE_RUNNING; //initialization completed
 				theApp.emuledlg->toolbar->EnableButton(TBBTN_CONNECT, TRUE);

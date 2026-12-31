@@ -1,0 +1,28 @@
+# Al subir una etiqueta vX publica una release con el ZIP de binarios/x64.
+name: Publicar release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar huellas y crear el ZIP
+        run: |
+          (cd binarios/x64 && sha256sum -c SHA256SUMS.txt)
+          nombre="Emule-Fenix-${GITHUB_REF_NAME#v}-x64"
+          cp -r binarios/x64 "$nombre"
+          zip -r -9 "$nombre.zip" "$nombre"
+          sha256sum "$nombre.zip" > "$nombre.zip.sha256"
+          {
+            echo "Descarga **$nombre.zip**, extrae la carpeta entera y abre \`emule.exe\`. Es para Windows de 64 bits y no necesita instalación."
+            echo
+            tail -n +2 CAMBIOS.md
+          } > notas.md
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" Emule-Fenix-*.zip Emule-Fenix-*.zip.sha256 --title "Emule-Fenix ${GITHUB_REF_NAME#v}" --notes-file notas.md

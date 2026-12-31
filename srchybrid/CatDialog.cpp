@@ -136,6 +136,13 @@ void CCatDialog::Localize()
 	m_ctlColor.DefaultText = GetResString(IDS_DEFAULT);
 
 	SetWindowText(GetResString(IDS_EDITCAT));
+	SetDlgItemText(IDC_FENIX_CATSIZE, GetResString(IDS_FX_CAT_SIZE));
+	SetDlgItemText(IDC_FENIX_CATFROM, GetResString(IDS_FX_CAT_FROM));
+	SetDlgItemText(IDC_FENIX_CATTO1, GetResString(IDS_FX_CAT_TO));
+	SetDlgItemText(IDC_FENIX_CATA4AF, GetResString(IDS_FX_CAT_A4AF));
+	SetDlgItemText(IDC_FENIX_CATVIEW, GetResString(IDS_FX_CAT_VIEW));
+	SetDlgItemText(IDC_FENIX_CATTO2, GetResString(IDS_FX_CAT_TO));
+	SetDlgItemText(IDC_FENIX_CATNOLIMIT, GetResString(IDS_FX_CAT_NOLIMIT));
 
 	SetDlgItemText(IDC_STATIC_REGEXP, GetResString(IDS_STATIC_REGEXP));
 
@@ -188,7 +195,7 @@ void CCatDialog::OnBnClickedOk()
 		const UINT uMax = GetDlgItemInt(IDC_FENIX_CATSIZEMAX, &bMaxOk, FALSE);
 		const bool bSize = IsDlgButtonChecked(IDC_FENIX_CATSIZE) != 0;
 		if (bSize && ((uMax != 0 && uMax < uMin) || !bMinOk || !bMaxOk)) {
-			AfxMessageBox(_T("Rango de tama\u00F1o no v\u00E1lido: el m\u00E1ximo debe ser 0 (sin l\u00EDmite) o mayor que el m\u00EDnimo."), MB_ICONWARNING);
+			AfxMessageBox(GetResString(IDS_FX_CAT_BADSIZE), MB_ICONWARNING);
 			return;
 		}
 		m_myCat->fenixSizeEnabled = bSize;

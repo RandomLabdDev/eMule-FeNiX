@@ -46,24 +46,24 @@ namespace
 	struct SMejoraDef
 	{
 		LPCTSTR pszKey;
-		LPCTSTR pszLabel;
+		UINT uLabel;
 		bool bDefault;
 	};
 
 	const SMejoraDef s_aDefs[FM_COUNT] =
 	{
-		{ _T("FenixSUQWT"),			_T("Guardar tiempo de espera en cola entre sesiones (SUQWT, Morph/ScarAngel)"), true },
-		{ _T("FenixQuickStart"),	_T("QuickStart: mas conexiones los 10 primeros minutos (ScarAngel)"), true },
-		{ _T("FenixSourceCache"),	_T("Cache de fuentes sobrantes (Morph/Xtreme)"), true },
-		{ _T("FenixIPFilterAuto"),	_T("Actualizar ipfilter.dat automaticamente cada 7 dias"), true },
-		{ _T("FenixAntiLeech"),		_T("Anti-leech por comportamiento: ladron de nick y bloqueo de slots (Xtreme)"), true },
-		{ _T("FenixSpreadBars"),	_T("Barra de difusion en Compartidos (Morph)"), true },
-		{ _T("FenixSTN"),			_T("Compartir solo lo necesario / Share Only The Need (Morph)"), true },
-		{ _T("FenixPayBackFirst"),	_T("Devolver primero a quien nos ha dado mas (PayBackFirst, Morph)"), true },
-		{ _T("FenixReleaseBonus"),	_T("Bonus de 12 h de espera para archivos Release (ScarAngel)"), true },
-		{ _T("FenixFTM"),			_T("Renombrar descargas con el nombre de la mayoria (FTM, Morph)"), false },
-		{ _T("FenixInfiniteQueue"),	_T("Cola de subida sin limite (Morph)"), false },
-		{ _T("FenixCatMasks"),		_T("Mascaras avanzadas de AutoCat <all()><any()><none()> (Morph)"), true },
+		{ _T("FenixSUQWT"),			IDS_FX_SUQWT, true },
+		{ _T("FenixQuickStart"),	IDS_FX_QUICKSTART, true },
+		{ _T("FenixSourceCache"),	IDS_FX_SOURCECACHE, true },
+		{ _T("FenixIPFilterAuto"),	IDS_FX_IPFILTERAUTO, true },
+		{ _T("FenixAntiLeech"),		IDS_FX_ANTILEECH, true },
+		{ _T("FenixSpreadBars"),	IDS_FX_SPREADBARS, true },
+		{ _T("FenixSTN"),			IDS_FX_STN, true },
+		{ _T("FenixPayBackFirst"),	IDS_FX_PAYBACK, true },
+		{ _T("FenixReleaseBonus"),	IDS_FX_RELEASEBONUS, true },
+		{ _T("FenixFTM"),			IDS_FX_FTM, false },
+		{ _T("FenixInfiniteQueue"),	IDS_FX_INFINITEQ, false },
+		{ _T("FenixCatMasks"),		IDS_FX_CATMASKS, true },
 	};
 
 	bool s_abOn[FM_COUNT] = {};
@@ -96,9 +96,9 @@ void FM_Set(EFenixMejora eWhat, bool bOn)
 		s_abOn[eWhat] = bOn;
 }
 
-LPCTSTR FM_Label(EFenixMejora eWhat)
+UINT FM_Label(EFenixMejora eWhat)
 {
-	return (eWhat >= 0 && eWhat < FM_COUNT) ? s_aDefs[eWhat].pszLabel : _T("");
+	return (eWhat >= 0 && eWhat < FM_COUNT) ? s_aDefs[eWhat].uLabel : 0;
 }
 
 void FenixMejoras_Load(CIni &ini)
@@ -228,11 +228,11 @@ namespace
 		if (s_dwQuickStartBegin == 0) {
 			if (theApp.IsConnected()) {
 				s_dwQuickStartBegin = ::GetTickCount();
-				AddLogLine(false, _T("QuickStart activo durante 10 minutos"));
+				AddLogLine(false, (LPCTSTR)GetResString(IDS_FX_L_QSON));
 			}
 		} else if (::GetTickCount() - s_dwQuickStartBegin >= QUICKSTART_DURATION) {
 			s_bQuickStartDone = true;
-			AddLogLine(false, _T("QuickStart terminado, se vuelve a los limites normales"));
+			AddLogLine(false, (LPCTSTR)GetResString(IDS_FX_L_QSOFF));
 		}
 	}
 }
@@ -634,7 +634,7 @@ namespace
 				continue;
 			if (CString(::PathFindExtension(strBest)).CompareNoCase(::PathFindExtension(pFile->GetFileName())) != 0)
 				continue;
-			AddLogLine(false, _T("FTM: \"%s\" renombrado a \"%s\" (%u de %u fuentes)"), (LPCTSTR)pFile->GetFileName(), (LPCTSTR)strBest, pBest->first, uNamed);
+			AddLogLine(false, (LPCTSTR)GetResString(IDS_FX_L_FTM), (LPCTSTR)pFile->GetFileName(), (LPCTSTR)strBest, pBest->first, uNamed);
 			pFile->SetFileName(strBest, true);
 			pFile->UpdateDisplayedInfo();
 			pFile->SavePartFile();
@@ -787,7 +787,7 @@ namespace
 			return;
 		s_strIPFilterURL = IPFilter_GetURL();
 		s_strIPFilterConfDir = thePrefs.GetMuleDirectory(EMULE_CONFIGDIR);
-		AddLogLine(false, _T("Actualizando filtro IP desde %s"), (LPCTSTR)s_strIPFilterURL);
+		AddLogLine(false, (LPCTSTR)GetResString(IDS_FX_L_IPUPDATING), (LPCTSTR)s_strIPFilterURL);
 		if (AfxBeginThread(IPFilter_Thread, NULL, THREAD_PRIORITY_BELOW_NORMAL) == NULL)
 			::InterlockedExchange(&s_lIPFilterRunning, 0);
 	}
@@ -820,10 +820,10 @@ void FenixMejoras_Tick1s()
 
 	const LONG lIPFilterResult = ::InterlockedExchange(&s_lIPFilterReady, 0);
 	if (lIPFilterResult == 2)
-		AddLogLine(false, _T("Filtro IP no actualizado: la descarga ha fallado o no contiene una lista de IP. Se mantiene el actual."));
+		AddLogLine(false, (LPCTSTR)GetResString(IDS_FX_L_IPFAIL));
 	if (lIPFilterResult == 1 && theApp.ipfilter != NULL) {
 		const INT_PTR nRanges = theApp.ipfilter->LoadFromDefaultFile(false);
-		AddLogLine(true, _T("Filtro IP actualizado: %Iu rangos"), static_cast<size_t>(nRanges));
+		AddLogLine(true, (LPCTSTR)GetResString(IDS_FX_L_IPOK), static_cast<size_t>(nRanges));
 	}
 
 	if (s_uSeconds % 30 == 0) {

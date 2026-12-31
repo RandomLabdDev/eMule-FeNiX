@@ -257,7 +257,7 @@ BEGIN
     CONTROL         "Use score system",IDC_SCORE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,103,209,10
     CONTROL         "Set manually added servers to high priority",IDC_MANUALSERVERHIGHPRIO,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,113,209,10
-    CONTROL         "Conservar solo servidores con ofuscación",IDC_FENIX_ONLY_OBFUSCATED_SERVERS,
+    CONTROL         "Keep only servers with obfuscation",IDC_FENIX_ONLY_OBFUSCATED_SERVERS,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,123,209,10
     RTEXT           "Remove dead servers after",IDC_REMOVEDEAD,11,14,105,8,0
     GROUPBOX        "Update Servers",IDC_LBL_UPDATE_SERVERS,4,2,223,59
@@ -561,7 +561,7 @@ CAPTION "Tweaks"
 FONT 8, "MS Shell Dlg", 0, 0, 0x0
 BEGIN
     LTEXT           "Static",IDC_WARNING,4,2,213,39
-    GROUPBOX        "Opciones",IDC_TWEAKS_GROUP,4,42,223,146
+    GROUPBOX        "Options",IDC_TWEAKS_GROUP,4,42,223,146
     CONTROL         "",IDC_EXT_OPTS,"SysTreeView32",TVS_SHOWSELALWAYS | TVS_INFOTIP | WS_TABSTOP,10,54,211,130
     LTEXT           "File buffer size",IDC_FILEBUFFERSIZE_STATIC,4,192,213,8
     CONTROL         "",IDC_FILEBUFFERSIZE,"msctls_trackbar32",WS_TABSTOP,9,202,211,11
@@ -576,7 +576,7 @@ STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_DISABLED | WS_CAPTION
 CAPTION "Mod"
 FONT 8, "MS Shell Dlg", 0, 0, 0x0
 BEGIN
-    GROUPBOX        "Opciones",IDC_FENIXMOD_INFO,4,2,223,235
+    GROUPBOX        "Options",IDC_FENIXMOD_INFO,4,2,223,235
     CONTROL         "",IDC_FENIXMOD_OPTS,"SysTreeView32",TVS_SHOWSELALWAYS | TVS_INFOTIP | WS_TABSTOP,10,14,211,217
 END
 
@@ -692,17 +692,17 @@ BEGIN
     CONTROL         "as regular expression",IDC_REGEXPR,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,21,160,202,9
     EDITTEXT        IDC_REGEXP,21,184,181,12,ES_AUTOHSCROLL
     PUSHBUTTON      "v",IDC_REB,203,184,16,12
-    CONTROL         "También por tamaño en MB (máximo 0 = sin límite)",IDC_FENIX_CATSIZE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,201,216,10
-    LTEXT           "de",IDC_STATIC,21,215,12,8
+    CONTROL         "",IDC_FENIX_CATSIZE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,201,216,10
+    LTEXT           "",IDC_FENIX_CATFROM,16,215,17,8
     EDITTEXT        IDC_FENIX_CATSIZEMIN,35,213,50,12,ES_AUTOHSCROLL | ES_NUMBER
-    LTEXT           "a",IDC_STATIC,90,215,8,8
+    LTEXT           "",IDC_FENIX_CATTO1,87,215,12,8
     EDITTEXT        IDC_FENIX_CATSIZEMAX,100,213,50,12,ES_AUTOHSCROLL | ES_NUMBER
-    CONTROL         "A4AF: atraer hacia esta categoría las fuentes compartidas",IDC_FENIX_CATA4AF,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,231,216,10
-    LTEXT           "Ver solo con fuentes de",IDC_STATIC,7,247,80,8
-    EDITTEXT        IDC_FENIX_CATVIEWMIN,88,245,40,12,ES_AUTOHSCROLL | ES_NUMBER
-    LTEXT           "a",IDC_STATIC,132,247,8,8
-    EDITTEXT        IDC_FENIX_CATVIEWMAX,142,245,40,12,ES_AUTOHSCROLL | ES_NUMBER
-    LTEXT           "(0 = sin límite)",IDC_STATIC,186,247,40,8
+    CONTROL         "",IDC_FENIX_CATA4AF,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,231,216,10
+    LTEXT           "",IDC_FENIX_CATVIEW,7,247,72,8
+    EDITTEXT        IDC_FENIX_CATVIEWMIN,80,245,34,12,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "",IDC_FENIX_CATTO2,117,247,12,8
+    EDITTEXT        IDC_FENIX_CATVIEWMAX,130,245,34,12,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "",IDC_FENIX_CATNOLIMIT,168,247,60,8
     DEFPUSHBUTTON   "OK",IDOK,118,264,50,14
     PUSHBUTTON      "&Cancel",IDCANCEL,173,264,50,14
     LTEXT           "Title:",IDC_STATIC_TITLE,7,5,216,8
@@ -3811,9 +3811,98 @@ BEGIN
     IDS_IRC_ENABLEUTF8      "Enable UTF-8"
     IDS_ITALIC              "Toggles italicized text"
     IDS_CONTENTDB           "ContentDB (Web)"
-    IDS_FENIX_ONLY_OBFUSCATED_SERVERS "Conservar solo servidores con ofuscación"
+    IDS_FENIX_ONLY_OBFUSCATED_SERVERS "Keep only servers with obfuscation"
     IDS_SEARCH_CLOSE_ALL_WARNING "All open searches will be closed and all their results will be removed.\n\nDo you want to continue?"
 END
+
+STRINGTABLE
+BEGIN
+    IDS_FX_PRIO "eMule process priority"
+    IDS_FX_PRIO_NORMAL "Normal"
+    IDS_FX_PRIO_ABOVE "Above normal"
+    IDS_FX_PRIO_HIGH "High"
+    IDS_FX_DARK "Dark mode"
+    IDS_FX_LARGE "Large texts and rows for high resolution screens"
+    IDS_FX_BACKUP "Automatic backup on exit"
+    IDS_FX_BACKUP2 "Double backup of the configuration"
+    IDS_FX_ENDGAME "Endgame mode: release very slow sources in the last blocks"
+    IDS_FX_ENDGAMEMB "Remaining MB to activate endgame"
+    IDS_FX_XTUPLOAD "Xtreme credits and upload queue classes"
+    IDS_FX_NAFC "NAFC: adjust upload to the real traffic of the network adapter"
+    IDS_FX_DLP "DLP anti-leecher (by mod and program, never by nick)"
+    IDS_FX_ANALYZER "Client analyzer: detect abuse of source exchange"
+    IDS_FX_ANALYZERBAN "Analyzer: ban detected clients (otherwise they are only logged)"
+    IDS_FX_MORPHSHARE "MorphShare: boost for Release files"
+    IDS_FX_MORPHCOLORS "MorphXT colors and semibold text"
+    IDS_FX_MORPHTABS "Compact MorphXT style tabs"
+    IDS_FX_FILEADV "PowerShare and advanced options per file"
+    IDS_FX_HIDEOS "HideOS: hide parts that are already well spread"
+    IDS_FX_GLOBALHL "Global source limit, shared among active downloads (0 = no)"
+    IDS_FX_SPREADREASK "Spread source reasks over time (spread reask)"
+    IDS_FX_SIVKASLOTS "Sivka slots and +/-5% source limit"
+    IDS_FX_MINSLOTS "Minimum upload slots (0 = automatic)"
+    IDS_FX_MAXSLOTS "Maximum upload slots (0 = no limit)"
+    IDS_FX_LANCAST "LanCast: share with other eMules in your local network"
+    IDS_FX_DROPNNS "Automatically remove sources without needed parts (NNS)"
+    IDS_FX_DROPFQ "Automatically remove sources with a full queue"
+    IDS_FX_DROPHQR "Automatically remove sources with a high queue rank"
+    IDS_FX_HQRLIMIT "Queue rank considered high"
+    IDS_FX_DROPINTERVAL "Minutes between source cleanups"
+    IDS_FX_EASTSHARE "EastShare: more aggressive A4AF"
+    IDS_FX_EMULESPANA "emulEspaña: community score adjustments (no name bonus)"
+    IDS_FX_SUQWT "Keep queue waiting time between sessions (SUQWT)"
+    IDS_FX_QUICKSTART "QuickStart: more connections during the first 10 minutes"
+    IDS_FX_SOURCECACHE "Cache of surplus sources"
+    IDS_FX_IPFILTERAUTO "Update ipfilter.dat automatically every 7 days"
+    IDS_FX_ANTILEECH "Behaviour anti-leech: nick thieves and slot blockers"
+    IDS_FX_SPREADBARS "Spread bar in Shared Files"
+    IDS_FX_STN "Share Only The Need: share only what is needed"
+    IDS_FX_PAYBACK "Pay back first those who gave us more (PayBackFirst)"
+    IDS_FX_RELEASEBONUS "12 h waiting bonus for Release files"
+    IDS_FX_FTM "Rename downloads to the name most sources use (FTM)"
+    IDS_FX_INFINITEQ "Unlimited upload queue"
+    IDS_FX_CATMASKS "Advanced AutoCat masks <all()><any()><none()>"
+    IDS_FX_M_LOWLOW "Drop LowID-to-LowID sources"
+    IDS_FX_M_UNKNOWN "Drop unknown/error/banned sources"
+    IDS_FX_M_NNS "Drop not-needed sources"
+    IDS_FX_M_FQ "Drop full-queue sources"
+    IDS_FX_M_HQR "Drop high queue rank sources"
+    IDS_FX_M_CLEANALL "Clean up all above"
+    IDS_FX_M_HLUP "Increase source limit by 5% (Sivka)"
+    IDS_FX_M_HLDOWN "Decrease source limit by 5% (Sivka)"
+    IDS_FX_M_SAVESRC "Save sources (SourceSaver)"
+    IDS_FX_M_LOADSRC "Load sources (SourceSaver)"
+    IDS_FX_M_CLEANUP "Source cleanup (Sivka)"
+    IDS_FX_M_FNNS "This file: automatically remove sources without needed parts"
+    IDS_FX_M_FFQ "This file: automatically remove full-queue sources"
+    IDS_FX_M_FHQR "This file: automatically remove sources with a high queue rank"
+    IDS_FX_M_FHQRLIMIT "This file: high queue rank limit"
+    IDS_FX_M_FGLOBAL "This file: use the global values"
+    IDS_FX_HQRPROMPT "Sources with a higher queue rank are removed automatically (if enabled). 0 = use the global value."
+    IDS_FX_PS_ON "Activated"
+    IDS_FX_PS_AUTO "Automatic"
+    IDS_FX_PS_LIMITED "Limited"
+    IDS_FX_PS_RELEASE "Release settings"
+    IDS_FX_PS_NORMAL "Normal settings"
+    IDS_FX_SPREAD "Spread"
+    IDS_FX_CAT_SIZE "Also by size in MB (maximum 0 = no limit)"
+    IDS_FX_CAT_A4AF "A4AF: attract shared sources to this category"
+    IDS_FX_CAT_VIEW "Show if sources"
+    IDS_FX_CAT_TO "to"
+    IDS_FX_CAT_FROM "from"
+    IDS_FX_CAT_NOLIMIT "(0 = no limit)"
+    IDS_FX_CAT_BADSIZE "Invalid size range: the maximum must be 0 (no limit) or greater than the minimum."
+    IDS_FX_FAKE "This file is in the list of fakes (fakes.dat):\n\n%s\n\nDownload it anyway?"
+    IDS_FX_READY "%s ready"
+    IDS_FX_L_QSON "QuickStart active for 10 minutes"
+    IDS_FX_L_QSOFF "QuickStart finished, back to the normal limits"
+    IDS_FX_L_FTM "FTM: ""%s"" renamed to ""%s"" (%u of %u sources)"
+    IDS_FX_L_IPUPDATING "Updating IP filter from %s"
+    IDS_FX_L_IPFAIL "IP filter not updated: the download failed or does not contain an IP list. The current one is kept."
+    IDS_FX_L_IPOK "IP filter updated: %Iu ranges"
+    IDS_FX_FINCAN "Hash in the local Fincan list (informative, not verified: the userhash can be faked)"
+END
+
 
 #endif    // English (US) resources
 /////////////////////////////////////////////////////////////////////////////

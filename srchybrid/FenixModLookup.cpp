@@ -5,6 +5,7 @@
 #include "FenixCommunityHashList.h"
 #include "Preferences.h"
 #include "OtherFunctions.h"
+#include "resource.h"
 
 #include <condition_variable>
 #include <fstream>
@@ -211,5 +212,5 @@ CString Fenix_GetCommunityHashInfo(const uchar* hash)
     }
     const auto hashes = Data().communityHashes.Get(DataPath(_T("fincan.met")), FenixCommunityHashList::MaxBytes, true);
     return hashes->Contains(hash)
-        ? CString(_T("Hash en la lista Fincan local (informativo, no verificado: el userhash puede suplantarse)")) : CString();
+        ? GetResString(IDS_FX_FINCAN) : CString();
 }

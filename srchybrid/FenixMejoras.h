@@ -28,7 +28,7 @@ enum EFenixMejora
 
 bool	FM(EFenixMejora eWhat);
 void	FM_Set(EFenixMejora eWhat, bool bOn);
-LPCTSTR	FM_Label(EFenixMejora eWhat);
+UINT	FM_Label(EFenixMejora eWhat);
 void	FenixMejoras_Load(CIni &ini);
 void	FenixMejoras_Save(CIni &ini);
 

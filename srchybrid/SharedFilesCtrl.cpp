@@ -354,7 +354,8 @@ void CSharedFilesCtrl::Localize()
 	if (GetHeaderCtrl()->GetItemCount() > 18) {
 		HDITEM hdi;
 		hdi.mask = HDI_TEXT;
-		hdi.pszText = const_cast<LPTSTR>(_T("Difusi\u00F3n"));
+		const CString strSpread(GetResString(IDS_FX_SPREAD));
+		hdi.pszText = const_cast<LPTSTR>((LPCTSTR)strSpread);
 		GetHeaderCtrl()->SetItem(18, &hdi);
 	}
 
@@ -1406,14 +1407,14 @@ void CSharedFilesCtrl::CreateMenus()
 	m_PrioMenu.AppendMenu(MF_STRING, MP_PRIOAUTO, GetResString(IDS_PRIOAUTO));//UAP
 
 	m_PowerShareMenu.CreateMenu();
-	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_POWERSHARE_DEFAULT, _T("Default"));
-	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_POWERSHARE_OFF, _T("Disabled"));
-	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_POWERSHARE_ON, _T("Activated"));
-	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_POWERSHARE_AUTO, _T("Auto"));
-	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_POWERSHARE_LIMITED, _T("Limited"));
+	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_POWERSHARE_DEFAULT, GetResString(IDS_DEFAULT));
+	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_POWERSHARE_OFF, GetResString(IDS_DISABLED));
+	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_POWERSHARE_ON, GetResString(IDS_FX_PS_ON));
+	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_POWERSHARE_AUTO, GetResString(IDS_FX_PS_AUTO));
+	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_POWERSHARE_LIMITED, GetResString(IDS_FX_PS_LIMITED));
 	m_PowerShareMenu.AppendMenu(MF_SEPARATOR);
-	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_RELEASE_PRESET, _T("Release preset"));
-	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_NORMAL_PRESET, _T("Normal preset"));
+	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_RELEASE_PRESET, GetResString(IDS_FX_PS_RELEASE));
+	m_PowerShareMenu.AppendMenu(MF_STRING, MP_FENIX_FILE_NORMAL_PRESET, GetResString(IDS_FX_PS_NORMAL));
 
 	m_CollectionsMenu.CreateMenu();
 	m_CollectionsMenu.AddMenuTitle(NULL, true);

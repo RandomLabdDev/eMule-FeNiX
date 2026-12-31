@@ -181,7 +181,7 @@ void CDownloadQueue::AddSearchToDownload(CSearchFile *toadd, uint8 paused, int c
 	const CString strFakeTitle(Fenix_GetFakeTitle(toadd->GetFileHash(), (uint64)toadd->GetFileSize()));
 	if (!strFakeTitle.IsEmpty()) {
 		CString strWarning;
-		strWarning.Format(_T("Este archivo aparece en la lista de falsos (fakes.dat):\n\n%s\n\n\u00BFDescargarlo igualmente?"), (LPCTSTR)strFakeTitle);
+		strWarning.Format(GetResString(IDS_FX_FAKE), (LPCTSTR)strFakeTitle);
 		if (AfxMessageBox(strWarning, MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES)
 			return;
 	}

@@ -1,0 +1,15 @@
+Emule-Fenix 0.70a (Windows de 64 bits)
+======================================
+
+1. Extrae la carpeta entera donde quieras, por ejemplo en Documentos.
+   No la abras desde dentro del ZIP ni la pongas en "Archivos de programa":
+   eMule guarda su configuracion y sus descargas junto a emule.exe.
+2. Abre emule.exe y sigue el asistente.
+3. Windows puede avisar de que no conoce el programa, porque no lleva firma
+   digital, y preguntar si le dejas usar la red.
+
+No necesita instalacion. El modo oscuro y los textos grandes estan en
+Preferencias > Emule-Fenix.
+
+Si ya usas otro eMule, no abras los dos a la vez con el mismo puerto.
+Licencia: GPL v2 o posterior (license.txt).

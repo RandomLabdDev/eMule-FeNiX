@@ -33,3 +33,4 @@
 
 # Tal cual, para que coincidan las huellas SHA-256
 binarios/** -text
+*.yml text eol=lf

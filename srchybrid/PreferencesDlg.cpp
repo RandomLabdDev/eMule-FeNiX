@@ -893,6 +893,14 @@ void CPreferencesDlg::Localize()
 	m_wndProxy.Localize();
 	m_wndMessages.Localize();
 
+	// Windows pone estos botones en su propio idioma
+	if (m_hWnd != NULL) {
+		SetDlgItemText(IDOK, GetResString(IDS_TREEOPTIONS_OK));
+		SetDlgItemText(IDCANCEL, GetResString(IDS_CANCEL));
+		SetDlgItemText(ID_APPLY_NOW, GetResString(IDS_PW_APPLY));
+		SetDlgItemText(IDHELP, GetResNoAmp(IDS_EM_HELP));
+	}
+
 	if (GetPageTreeControl()) {
 		static const UINT uids[15] =
 		{

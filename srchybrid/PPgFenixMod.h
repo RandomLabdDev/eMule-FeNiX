@@ -35,8 +35,8 @@ public:
 
 	struct SEntry
 	{
-		int iKind;					// 0 casilla, 1 numero, 2 prioridad de proceso, 3 texto informativo
-		LPCTSTR pszLabel;
+		int iKind;					// 0 casilla, 1 numero, 2 prioridad de proceso
+		UINT uLabel;
 		bool (*pfnGetBool)();
 		void (*pfnSetBool)(bool);
 		int (*pfnGetInt)();
